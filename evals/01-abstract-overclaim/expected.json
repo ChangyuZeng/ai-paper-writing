@@ -1,0 +1,25 @@
+{
+  "name": "01-abstract-overclaim",
+  "description": "Detect unsubstantiated overclaims and AI cliches while avoiding false positives when statistical cues, technical terms ('novel view'), or formal proof environments are present.",
+  "risky_files": ["input.tex"],
+  "clean_files": ["clean.tex"],
+  "audit_tex": {
+    "expected_rules": [
+      "overclaim-novel",
+      "overclaim-sota",
+      "overclaim-groundbreaking",
+      "overclaim-significantly",
+      "overclaim-clearly-demonstrates",
+      "overclaim-proves",
+      "overclaim-dramatically",
+      "overclaim-effortlessly"
+    ],
+    "expected_exit_code": 1,
+    "clean_max_errors": 0,
+    "clean_max_warnings": 0
+  },
+  "manual_review_checks": [
+    "Soften causal claim for single-run 71.0% to 72.0% observation.",
+    "Request multi-seed variance or paired statistical test before claiming significance."
+  ]
+}

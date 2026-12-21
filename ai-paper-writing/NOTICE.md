@@ -9,4 +9,6 @@ Adapted from two guides by [Zhuang Liu](https://liuzhuang13.github.io/) (liuzhua
 
 重组并改写为中文工作流，新增证据核对、图文一致性检查和虚构教学案例。This independent adaptation reorganizes and paraphrases the guidance, adding evidence checks, cross-checks and original fictional examples. No endorsement implied. Upstream illustrations, code, templates and separately credited materials are excluded. Writing Guide acknowledges Simon Peyton Jones, Bill Freeman, Jitendra Malik, Jia-Bin Huang and Andrej Karpathy.
 
+v0.2.0 新增的静态审查脚本（`scripts/`）、绘图与三线表模板资产（`assets/`），以及仓库根目录的安装脚本（`install.sh`）与评测用例（`evals/`）均为 ChangyuZeng 原创，同样以 CC BY 4.0 发布。The v0.2.0 static audit scripts (`scripts/`), plotting and booktabs assets (`assets/`), repository installer (`install.sh`), and evaluation cases (`evals/`) are original works by ChangyuZeng, also released under CC BY 4.0.
+
 This adaptation is licensed under CC BY 4.0 and provided without warranties. Retain credit, link the license and indicate changes when sharing.

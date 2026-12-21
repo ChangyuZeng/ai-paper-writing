@@ -1,0 +1,24 @@
+\appendix
+\section{Additional Details}
+\label{sec:app_clean}
+
+\begin{table}[t]
+  \centering
+  \caption{Optimizer and schedule hyperparameters used for all runs in Section~\ref{sec:main}.}
+  \label{tab:app_hyper}
+  \begin{tabular}{l r r}
+    \toprule
+    Model & Batch size & Weight decay \\
+    \midrule
+    Baseline & 256 & 0.05 \\
+    Ours     & 256 & 0.05 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.9\linewidth]{figs/lr_schedule.pdf}
+  \caption{Cosine learning-rate schedule used across all equal-budget 100-epoch experiments in Section~\ref{sec:main}.}
+  \label{fig:app_curve}
+\end{figure}

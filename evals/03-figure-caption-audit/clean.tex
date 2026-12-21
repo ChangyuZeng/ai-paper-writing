@@ -1,0 +1,24 @@
+\section{Results}
+
+Figure~\ref{fig:loss_curve} shows training loss under equal compute budgets, and Table~\ref{tab:clean_metrics} reports final validation accuracy and latency.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figs/loss_curve.pdf}
+  \caption{Training loss over 100 epochs on Split C (mean and shaded SD across $n=5$ seeds) comparing dense baseline (blue) and selective gating (vermilion).}
+  \label{fig:loss_curve}
+\end{figure}
+
+\begin{table}[t]
+  \centering
+  \caption{Validation accuracy and median latency on Split C under equal 100-epoch budgets (mean over $n=5$ seeds).}
+  \label{tab:clean_metrics}
+  \begin{tabular}{l r r}
+    \toprule
+    Method & Acc. (\%) $\uparrow$ & Latency (ms) $\downarrow$ \\
+    \midrule
+    Baseline & 74.2 & 40.0 \\
+    Ours     & 76.8 & 32.0 \\
+    \bottomrule
+  \end{tabular}
+\end{table}

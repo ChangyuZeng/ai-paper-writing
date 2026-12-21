@@ -1,0 +1,30 @@
+\section{Results}
+
+We compare convergence speed and final accuracy in Table~\ref{tab:ruled}.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figs/loss_curve.png}
+  \caption{Loss curve.}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \label{fig:unused_plot}
+  \includegraphics[width=\linewidth]{figs/ablation_bar.jpg}
+  \caption{Validation accuracy across five pruning thresholds under the 100-epoch equal-budget protocol.}
+\end{figure}
+
+\begin{table}[t]
+  \centering
+  \caption{Comparison of validation metrics on Split C.}
+  \label{tab:ruled}
+  \begin{tabular}{|l|c|c|}
+    \hline
+    Method & Acc. (\%) & Latency (ms) \\
+    \hline
+    Baseline & 74.2 & 40.0 \\
+    Ours     & 76.8 & 32.0 \\
+    \hline
+  \end{tabular}
+\end{table}

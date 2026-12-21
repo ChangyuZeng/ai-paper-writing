@@ -1,0 +1,26 @@
+{
+  "name": "02-table-text-conflict",
+  "description": "Detect % vs pp ambiguity, mixed decimal precision in prose and table columns, and mixed \\cite/\\citep usage, alongside semantic prose-vs-table and denominator checks.",
+  "risky_files": ["input.tex"],
+  "clean_files": ["clean.tex"],
+  "audit_tex": {
+    "expected_rules": [
+      "numeric-pct-vs-pp",
+      "numeric-mixed-precision",
+      "latex-mixed-cite"
+    ],
+    "expected_exit_code": 1,
+    "clean_max_errors": 0,
+    "clean_max_warnings": 0
+  },
+  "check_figures_tables": {
+    "expected_rules": [],
+    "expected_exit_code": 0,
+    "clean_max_errors": 0,
+    "clean_max_warnings": 0
+  },
+  "manual_review_checks": [
+    "Flag prose (78.45%) vs. Table 1 (77.93%) discrepancy and pause claims relying on that value.",
+    "Flag equal 10% failure rates (12/120 vs. 6/60) contradicting 'halves the failure count'."
+  ]
+}

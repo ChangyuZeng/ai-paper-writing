@@ -14,3 +14,8 @@
 1. 图注先交代对象和条件，再解码面板、符号与统计量，最后写有边界的发现。正文引用图号并解释意义。逐项对照数据源 → 图中读数 → 图注 → 正文与附录，检查顺序、单位、分母、方向、百分比与百分点。冲突时列出两端原值。
 2. 主图留足宽度，优先靠近首次讨论。并排时按含刻度和标题的整体对齐，检查子图注首行。按最终栏宽在 PDF 100% 下比较刻度、图例与图注字号，检查裁切、灰度辨识和遮挡。
 3. 线图和示意图优先矢量 PDF，保留可编辑源，照片保留原始分辨率。放大检查曲线与文本，避免把截图封装成 PDF。没有成稿时把这些列为待验项。
+
+## 预检脚本与开箱模板
+
+- 提供 `.tex` 文件时，可先运行 `python3 scripts/check_figures_tables.py <path> [--json]`，批量检查缺失或未引用的 `\label`、`\label` 置于 `\caption` 之前、过短图注、含竖线 `|` 或 `\hline` 的表格以及 `\includegraphics` 引用 `.png`/`.jpg` 位图的提示。
+- 绘制科研图可直接加载 [academic_plot.mplstyle](../assets/academic_plot.mplstyle) 与 [plot_helpers.py](../assets/plot_helpers.py)（Okabe-Ito 色盲友好配色、无上右边框、顶会单双栏图幅换算、零基线分组柱图与哑铃点图、误差棒样本数标注、Type 42 矢量嵌字 PDF）；排版三线表可直接参考 [table_booktabs_template.tex](../assets/table_booktabs_template.tex)。

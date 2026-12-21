@@ -1,0 +1,28 @@
+{
+  "name": "04-pre-submit-check",
+  "description": "Multi-file pre-submission check covering TODOs, red author notes, unclosed environments, orphan refs, duplicate labels, and ruled vs. booktabs tables, plus a clean multi-file control verifying cross-file label resolution.",
+  "risky_files": ["risky"],
+  "clean_files": ["clean"],
+  "audit_tex": {
+    "expected_rules": [
+      "latex-leftover-todo",
+      "latex-author-note",
+      "latex-env-unclosed",
+      "latex-orphan-ref",
+      "latex-duplicate-label"
+    ],
+    "expected_exit_code": 1,
+    "clean_max_errors": 0,
+    "clean_max_warnings": 0
+  },
+  "check_figures_tables": {
+    "expected_rules": [
+      "table-vertical-rules",
+      "table-hline-used"
+    ],
+    "expected_exit_code": 1,
+    "clean_max_errors": 0,
+    "clean_max_warnings": 0,
+    "clean_max_info": 0
+  }
+}

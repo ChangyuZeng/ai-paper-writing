@@ -1,0 +1,19 @@
+\section{Experiments}
+\label{sec:exp}
+
+As shown in Table~\ref{tab:ablation}, our sampler improves accuracy by 4.0\% from 74.0\% to 78.45\% compared with the baseline \cite{lee2023}.
+Moreover, the cached model halves the failure count (6 vs.\ 12 failures; see Appendix for denominators 6/60 vs.\ 12/120) \citep{chen2024}.
+
+\begin{table}[t]
+  \centering
+  \caption{Accuracy on Split B under equal training budget across three seeds (mean Top-1 accuracy in percent).}
+  \label{tab:ablation}
+  \begin{tabular}{l r}
+    \toprule
+    Method & Top-1 Acc. (\%) $\uparrow$ \\
+    \midrule
+    Baseline & 74.0 \\
+    Ours     & 77.93 \\
+    \bottomrule
+  \end{tabular}
+\end{table}

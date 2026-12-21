@@ -1,0 +1,32 @@
+\appendix
+\section{Additional Details}
+\label{sec:app_details}
+
+Table~\ref{tab:good_booktabs} provides the clean booktabs reference alongside a duplicate label below.
+
+\begin{table}[t]
+  \centering
+  \caption{Hyperparameter summary for all models evaluated in Section~\ref{sec:main} under identical optimizer settings.}
+  \label{tab:good_booktabs}
+  \begin{tabular}{l r r}
+    \toprule
+    Model & Batch size & Weight decay \\
+    \midrule
+    Baseline & 256 & 0.05 \\
+    Ours     & 256 & 0.05 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[t]
+  \centering
+  \caption{Duplicate label table demonstrating cross-file label collision detection in the pre-submission audit.}
+  \label{tab:shared}
+  \begin{tabular}{l r}
+    \toprule
+    Split & Samples \\
+    \midrule
+    Val & 5000 \\
+    \bottomrule
+  \end{tabular}
+\end{table}

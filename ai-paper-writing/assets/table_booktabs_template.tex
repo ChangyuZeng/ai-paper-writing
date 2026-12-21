@@ -1,0 +1,35 @@
+% Standard booktabs three-line table template for ML/AI papers.
+% Required packages in preamble: \usepackage{booktabs}
+% Guidelines reflected:
+%   - No vertical rules (|) and no \hline; use \toprule, \midrule, \bottomrule.
+%   - Put units and optimization direction (\uparrow / \downarrow) in headers.
+%   - Group protocols with whitespace (\addlinespace) and highlight best (bold)
+%     and second-best (underline) ONLY within the same comparable protocol.
+%   - Place \label AFTER \caption so cross-references resolve to the table number.
+
+\begin{table*}[t]
+  \centering
+  \caption{%
+    Comparison on the synthetic benchmark under two training-budget protocols
+    (mean $\pm$ SD over $n=3$ seeds). Best and second-best results within each
+    protocol are shown in \textbf{bold} and \underline{underlined}, respectively.
+    Models in the lower block use $2\times$ training epochs and are not directly
+    comparable to the upper block.%
+  }
+  \label{tab:main_results}
+  \begin{tabular}{l r r r r}
+    \toprule
+    Method & Params (M) $\downarrow$ & Latency (ms) $\downarrow$ & Top-1 Acc. (\%) $\uparrow$ & ECE (\%) $\downarrow$ \\
+    \midrule
+    \multicolumn{5}{l}{\textit{Protocol A: 100-epoch equal-budget training}} \\
+    Baseline-Small & 11.2 & \textbf{14.3} & 74.1 $\pm$ 0.3 & 3.8 \\
+    Baseline-Base  & 24.6 & 22.8 & \underline{76.4 $\pm$ 0.2} & \underline{3.1} \\
+    Ours-Selective & 24.8 & \underline{18.5} & \textbf{77.9 $\pm$ 0.2} & \textbf{2.4} \\
+    \addlinespace[4pt]
+    \midrule
+    \multicolumn{5}{l}{\textit{Protocol B: 200-epoch extended training (reference only)}} \\
+    Baseline-Base (200 ep.) & 24.6 & 22.8 & 78.1 $\pm$ 0.3 & 2.9 \\
+    Ours-Selective (200 ep.) & 24.8 & 18.5 & \textbf{79.4 $\pm$ 0.2} & \textbf{2.2} \\
+    \bottomrule
+  \end{tabular}
+\end{table*}

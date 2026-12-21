@@ -1,0 +1,61 @@
+# AI Paper Writing - Publication-ready Matplotlib Style
+# Colorblind-safe Okabe-Ito palette, clean axes, vector-embedded PDF fonts.
+
+# Palette: Okabe-Ito (colorblind-friendly, high contrast in color and grayscale)
+axes.prop_cycle: cycler('color', ['0072B2', 'D55E00', '009E73', 'CC79A7', 'E69F00', '56B4E9', 'F0E442', '000000'])
+
+# Typography sized for 100% single-/double-column PDF viewing
+font.family: sans-serif
+font.sans-serif: DejaVu Sans, Helvetica, Arial, sans-serif
+font.size: 8.5
+axes.titlesize: 9.0
+axes.titlepad: 5.0
+axes.labelsize: 8.5
+axes.labelpad: 4.0
+xtick.labelsize: 7.5
+ytick.labelsize: 7.5
+legend.fontsize: 7.5
+legend.title_fontsize: 7.5
+
+# Clean spines and subtle grid behind data
+axes.spines.top: False
+axes.spines.right: False
+axes.linewidth: 0.8
+axes.edgecolor: 333333
+axes.grid: True
+axes.axisbelow: True
+grid.color: D9D9D9
+grid.linewidth: 0.6
+grid.linestyle: -
+grid.alpha: 0.7
+
+# Ticks
+xtick.direction: out
+ytick.direction: out
+xtick.major.width: 0.7
+ytick.major.width: 0.7
+xtick.major.size: 3.0
+ytick.major.size: 3.0
+xtick.color: 333333
+ytick.color: 333333
+
+# Lines, markers, error bars
+lines.linewidth: 1.5
+lines.markersize: 4.5
+errorbar.capsize: 2.5
+patch.linewidth: 0.6
+
+# Legend without heavy box border
+legend.frameon: False
+legend.borderaxespad: 0.4
+legend.handlelength: 1.6
+
+# Vector font embedding (TrueType / Type 42) and tight PDF/PNG export
+pdf.fonttype: 42
+ps.fonttype: 42
+svg.fonttype: none
+figure.dpi: 150
+savefig.dpi: 300
+savefig.bbox: tight
+savefig.pad_inches: 0.03
+savefig.transparent: False

@@ -6,13 +6,13 @@ English | [简体中文](README_zh.md)
 
 **Keep every claim within the evidence, from abstract to caption.**
 
-[![Release v0.1.0](https://img.shields.io/badge/release-v0.1.0-2459a6)](https://github.com/ChangyuZeng/ai-paper-writing/releases/tag/v0.1.0) [![CC BY 4.0](https://img.shields.io/badge/license-CC_BY_4.0-087568)](LICENSE)
+[![Release v0.2.0](https://img.shields.io/badge/release-v0.2.0-2459a6)](https://github.com/ChangyuZeng/ai-paper-writing/releases/tag/v0.2.0) [![CC BY 4.0](https://img.shields.io/badge/license-CC_BY_4.0-087568)](LICENSE)
 
-[Examples](#examples) · [Agent](#agent) · [Terminal](#terminal) · [ZIP](#zip) · [Credits](#credits)
+[Examples](#examples) · [Tools & Assets](#tools) · [Install](#install) · [Credits](#credits) · [Changelog](CHANGELOG.md)
 
 </div>
 
-Give Codex a draft, a figure or a results table. The [skill](ai-paper-writing/SKILL.md) proposes English edits, preserves numbers, LaTeX and citation keys, and flags missing evidence. Feedback defaults to Chinese. Ask for English as in the prompts below.
+Give your coding agent (Codex, Claude Code, Kimi Code, or any skills-compatible agent) a draft, a `.tex` project, a figure, or a results table. The [skill](ai-paper-writing/SKILL.md) stays lightweight for quick prose reviews while adding optional zero-dependency LaTeX pre-check scripts and publication-ready plotting/table templates. Feedback defaults to Chinese and edits default to English; ask for English feedback as in the prompts below.
 
 <a name="examples"></a>
 
@@ -91,7 +91,55 @@ Give a corrected caption, axis label and a change for the main text.
 
 **Correction** · Plot both bars at 10% under **Failure rate (%)**, label the counts and denominators, and retract the claim of a lower rate in the text.
 
-## 📦 Install v0.1.0 · Choose one route
+<a name="tools"></a>
+
+## 🛠️ What is new in v0.2.0
+
+### 🔍 Zero-dependency LaTeX static pre-checks (`scripts/`)
+
+Run directly with Python 3 standard library on a single `.tex` file, multiple files, or a paper directory. Both scripts emit Markdown (default) or `--json` reports with exit code `0` (clean), `1` (findings at or above `--fail-on`), or `2` (invalid path).
+
+```sh
+python3 ai-paper-writing/scripts/audit_tex.py path/to/paper/
+python3 ai-paper-writing/scripts/check_figures_tables.py path/to/paper/ --json
+```
+
+- [`audit_tex.py`](ai-paper-writing/scripts/audit_tex.py): flags overclaim & AI-cliche risks (`significantly` without nearby p-value/CI/`±`/test cues, `novel`, `state-of-the-art`/`SOTA`, `clearly demonstrates`, `proves`, `groundbreaking`, `dramatically`, `effortlessly`), unclosed/mismatched LaTeX environments, duplicate or orphan `\label`/`\ref`, mixed `\cite` vs. `\citet`/`\citep`, leftover `TODO`/`FIXME`/red author notes, `%` vs. percentage-point (`pp`) ambiguity, and mixed decimal precision.
+- [`check_figures_tables.py`](ai-paper-writing/scripts/check_figures_tables.py): checks `figure`/`figure*`/`table`/`table*` for missing or unreferenced `\label`, `\label` placed before `\caption`, overly short captions, vertical rules (`|`) and `\hline` instead of `booktabs`, and `.png`/`.jpg` raster figures (gentle vector `.pdf` hint).
+
+### 🎨 Publication-ready plotting & table assets (`assets/`)
+
+- [`academic_plot.mplstyle`](ai-paper-writing/assets/academic_plot.mplstyle): colorblind-safe Okabe-Ito palette, hidden top/right spines, light gray grid, conference-scaled typography, and Type 42 vector PDF font embedding (`pdf.fonttype: 42`).
+- [`plot_helpers.py`](ai-paper-writing/assets/plot_helpers.py): minimal helpers (lazy optional `matplotlib` import) for NeurIPS/ICML/CVPR/ACL/IEEE column widths (`set_figsize`), axis cleanup (`style_axes`), zero-baseline grouped bar charts (`plot_grouped_bars`), grayscale-readable dumbbell dot plots (`plot_dumbbell`), and error-bar + sample-size annotations (`annotate_error_note`).
+- [`table_booktabs_template.tex`](ai-paper-writing/assets/table_booktabs_template.tex): vertical-rule-free `booktabs` template with units and direction arrows (`↑`/`↓`) in headers and protocol-scoped bold/underline highlights.
+
+### 🔗 Cross-skill workflow & independent evals
+
+- **Pairing with drafting skills**: when using a structured drafting skill such as `Best-Paper-Writing-Skill` to generate an initial draft, hand the resulting draft to `ai-paper-writing` as a lightweight quality gate focused on four checks: (1) cooling unsupported overclaims, (2) isolating single-run or multi-component ablation attribution, (3) documenting failure cases and untested boundaries, and (4) four-way numeric reconciliation (source data → plot/table → caption → main text & appendix).
+- **Standalone eval suite**: the repository root includes four synthetic anonymized test cases and a zero-dependency runner (`python3 evals/run_evals.py`) in [`evals/`](evals/README.md). Evals stay outside `ai-paper-writing/` so the installed skill bundle remains lean.
+
+<a name="install"></a>
+
+## 📦 Install v0.2.0 · Choose one route
+
+<a name="installer"></a>
+
+### 🚀 One-click installer (`install.sh`)
+
+Clone or fetch tag `v0.2.0` and run [`install.sh`](install.sh) to install only `ai-paper-writing/` into one or more agent skill directories. By default it refuses to overwrite any existing destination (including symlinks) unless `--force` is passed, and verifies every installed file via SHA-256.
+
+```sh
+git clone --branch v0.2.0 --depth 1 https://github.com/ChangyuZeng/ai-paper-writing.git /tmp/ai-paper-writing
+cd /tmp/ai-paper-writing
+
+./install.sh --codex              # ${CODEX_HOME:-$HOME/.codex}/skills/ai-paper-writing
+./install.sh --claude             # $HOME/.claude/skills/ai-paper-writing
+./install.sh --agents             # $HOME/.agents/skills/ai-paper-writing
+./install.sh --kimi               # $HOME/.kimi-code/skills/ai-paper-writing (or ~/.kimi/skills if present)
+./install.sh --all                # Install to all four user directories above
+./install.sh --project            # Project-local ./.claude/skills and ./.agents/skills
+./install.sh --codex --force      # Replace an existing installation
+```
 
 <a name="agent"></a>
 
@@ -100,45 +148,45 @@ Give a corrected caption, axis label and a change for the main text.
 Paste into an agent with network and local write access.
 
 ```text
-Fetch tag v0.1.0 from https://github.com/ChangyuZeng/ai-paper-writing
+Fetch tag v0.2.0 from https://github.com/ChangyuZeng/ai-paper-writing
 in a temporary directory. Inspect it without running repository scripts.
 Install only the ai-paper-writing/ subdirectory into
 ${CODEX_HOME:-$HOME/.codex}/skills/ai-paper-writing/
 Stop if that path exists, including a symlink. Do not merge or nest folders.
 Create the destination and copy the contents. Compare SKILL.md, LICENSE,
-NOTICE.md, references/writing.md and references/figures.md against the source.
+NOTICE.md, references/, scripts/ and assets/ against the source.
 Report the path, version and verification results.
 ```
 
 <a name="terminal"></a>
 
-### 💻 Terminal
+### 💻 Codex Terminal
 
-macOS / Linux · POSIX shell · Python 3 · Internet access. Requires the local [Codex installer](https://developers.openai.com/codex/skills/) below. It stops if the target exists. Use ZIP if the script is missing.
+macOS / Linux · POSIX shell · Python 3 · Internet access. Requires the local [Codex installer](https://developers.openai.com/codex/skills/) below. It stops if the target exists. Use `install.sh` or ZIP if the script is missing.
 
 ```sh
 python3 "${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-installer/scripts/install-skill-from-github.py" \
-  --repo ChangyuZeng/ai-paper-writing --ref v0.1.0 --path ai-paper-writing
+  --repo ChangyuZeng/ai-paper-writing --ref v0.2.0 --path ai-paper-writing
 ```
 
 <a name="zip"></a>
 
 ### 🗂️ ZIP
 
-1. [Download v0.1.0](https://github.com/ChangyuZeng/ai-paper-writing/releases/download/v0.1.0/ai-paper-writing-0.1.0.zip) and extract into an empty folder.
-2. Open or create `~/.codex/skills/` (or `$CODEX_HOME/skills/` if configured). Stop if an entry named `ai-paper-writing` exists.
-3. Copy the inner `ai-paper-writing` folder containing `SKILL.md`, `references/`, `LICENSE` and `NOTICE.md` into that directory.
+1. [Download v0.2.0](https://github.com/ChangyuZeng/ai-paper-writing/releases/download/v0.2.0/ai-paper-writing-0.2.0.zip) and extract into an empty folder.
+2. Open or create your agent's skills directory (for example `~/.codex/skills/`, `~/.claude/skills/`, `~/.agents/skills/`, or `~/.kimi-code/skills/`). Stop if an entry named `ai-paper-writing` already exists.
+3. Copy the extracted `ai-paper-writing/` folder containing `SKILL.md`, `references/`, `scripts/`, `assets/`, `LICENSE`, and `NOTICE.md` into that directory.
 
 ### ✅ First run
 
-Check that `skills/ai-paper-writing/SKILL.md` exists without an extra folder level. Open a new Codex session and try prompt 2. Expect a request for an equal-budget comparison.
+Check that `skills/ai-paper-writing/SKILL.md` exists without an extra folder level. Open a new agent session and try prompt 2. Expect a request for an equal-budget comparison.
 
 <a name="credits"></a>
 
 ## 📚 Credits and license
 
-ChangyuZeng adapted [Writing Guide](https://github.com/zlab-princeton-internal/writing-guide/tree/a5977531beadef318079e446663279f99b07744d) and [Figure & Table Guide](https://github.com/zlab-princeton-internal/figure-guide/tree/fe165c7f57435746b57cd152ecc771f93e936ebd) by [Zhuang Liu](https://liuzhuang13.github.io/) (liuzhuang13), Zhuang Liu Lab at Princeton University, into Chinese workflows with evidence checks and original teaching scenarios. The four localized comparison images in `assets/` are unchanged copies of Figs. 3 and 9 from the latter guide. No endorsement implied.
+ChangyuZeng adapted [Writing Guide](https://github.com/zlab-princeton-internal/writing-guide/tree/a5977531beadef318079e446663279f99b07744d) and [Figure & Table Guide](https://github.com/zlab-princeton-internal/figure-guide/tree/fe165c7f57435746b57cd152ecc771f93e936ebd) by [Zhuang Liu](https://liuzhuang13.github.io/) (liuzhuang13), Zhuang Liu Lab at Princeton University, into Chinese workflows with evidence checks and original teaching scenarios. The four localized comparison images in `assets/` are unchanged copies of Figs. 3 and 9 from the latter guide. The v0.2.0 static audit scripts, plotting/table templates, installer, and evaluation cases are original works by ChangyuZeng. No endorsement implied.
 
 Writing Guide acknowledges Simon Peyton Jones, Bill Freeman, Jitendra Malik, Jia-Bin Huang and Andrej Karpathy.
 
-[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · Retain credit, link the license and indicate changes. Provided without warranties. [License text](LICENSE) · [Installed skill credits](ai-paper-writing/NOTICE.md)
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · Retain credit, link the license and indicate changes. Provided without warranties. [License text](LICENSE) · [Installed skill credits](ai-paper-writing/NOTICE.md) · [Changelog](CHANGELOG.md)

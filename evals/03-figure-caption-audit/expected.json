@@ -1,0 +1,21 @@
+{
+  "name": "03-figure-caption-audit",
+  "description": "Detect missing label, unreferenced label, label-before-caption, short caption, vertical rules, \\hline, and raster bitmap images, with zero findings on the clean vector/booktabs control.",
+  "risky_files": ["input.tex"],
+  "clean_files": ["clean.tex"],
+  "check_figures_tables": {
+    "expected_rules": [
+      "float-missing-label",
+      "float-short-caption",
+      "float-unreferenced-label",
+      "float-label-before-caption",
+      "table-vertical-rules",
+      "table-hline-used",
+      "figure-raster-image"
+    ],
+    "expected_exit_code": 1,
+    "clean_max_errors": 0,
+    "clean_max_warnings": 0,
+    "clean_max_info": 0
+  }
+}

@@ -1,0 +1,19 @@
+\section{Experiments}
+\label{sec:exp}
+
+As shown in Table~\ref{tab:ablation}, our sampler raises accuracy by 3.9~pp from 74.0\% to 77.9\% compared with the baseline \citep{lee2023}.
+Both models failed on 10.0\% of trials (baseline 12/120 and cached 6/60) \citep{chen2024}.
+
+\begin{table}[t]
+  \centering
+  \caption{Top-1 accuracy on Split B under equal training budget across three random seeds (mean percentage).}
+  \label{tab:ablation}
+  \begin{tabular}{l r}
+    \toprule
+    Method & Top-1 Acc. (\%) $\uparrow$ \\
+    \midrule
+    Baseline & 74.0 \\
+    Ours     & 77.9 \\
+    \bottomrule
+  \end{tabular}
+\end{table}

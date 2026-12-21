@@ -6,13 +6,13 @@
 
 **从摘要到图注，让每项主张都有证据支撑。**
 
-[![Release v0.1.0](https://img.shields.io/badge/release-v0.1.0-2459a6)](https://github.com/ChangyuZeng/ai-paper-writing/releases/tag/v0.1.0) [![CC BY 4.0](https://img.shields.io/badge/license-CC_BY_4.0-087568)](LICENSE)
+[![Release v0.2.0](https://img.shields.io/badge/release-v0.2.0-2459a6)](https://github.com/ChangyuZeng/ai-paper-writing/releases/tag/v0.2.0) [![CC BY 4.0](https://img.shields.io/badge/license-CC_BY_4.0-087568)](LICENSE)
 
-[使用示例](#examples) · [Agent](#agent) · [终端](#terminal) · [ZIP](#zip) · [署名](#credits)
+[使用示例](#examples) · [脚本与模板](#tools) · [安装方式](#install) · [署名](#credits) · [更新日志](CHANGELOG.md)
 
 </div>
 
-把草稿、图或实验表交给 Codex。[技能](ai-paper-writing/SKILL.md) 默认用中文解释、用英文改稿，保留数字、LaTeX 和引用键，指出证据缺口。可指定其他语言。
+把草稿、`.tex` 项目、图或实验表交给你的 AI 编程助手（Codex、Claude Code、Kimi Code 或其他支持 Skills 的 Agent）。[技能](ai-paper-writing/SKILL.md) 在日常文字审改中保持轻量直出，同时在 v0.2.0 新增可选的零依赖 LaTeX 静态预检脚本与开箱科研绘图/三线表模板。默认用中文解释、用英文改稿，保留数字、LaTeX 和引用键，指出证据缺口；也可指定其他语言。
 
 <a name="examples"></a>
 
@@ -91,7 +91,55 @@ $ai-paper-writing 请核查图注 “The model halves the failure rate”。
 
 **修正** · 纵轴用 **Failure rate (%)**，两柱均为 10%，标明分子和分母，正文撤回失败率下降的结论。
 
-## 📦 安装 v0.1.0 · 三选一
+<a name="tools"></a>
+
+## 🛠️ v0.2.0 新增能力
+
+### 🔍 零依赖 Python 静态预检脚本（`scripts/`）
+
+仅使用 Python 3 标准库，支持单文件、多文件或整个论文目录扫描，支持 Markdown（默认）与 `--json` 输出，退出码清晰（`0` 通过、`1` 检出风险、`2` 参数或路径错误）：
+
+```sh
+python3 ai-paper-writing/scripts/audit_tex.py path/to/paper/
+python3 ai-paper-writing/scripts/check_figures_tables.py path/to/paper/ --json
+```
+
+- [`audit_tex.py`](ai-paper-writing/scripts/audit_tex.py)：扫描过度宣称与 AI 套话风险词（缺少 p 值 / CI / `±` / 统计检验提示的 `significantly`、`novel`、`state-of-the-art`/`SOTA`、`clearly demonstrates`、`proves`、`groundbreaking`、`dramatically`、`effortlessly`）、未闭合或错配的 LaTeX 环境、重复或孤立的 `\label`/`\ref`、`\cite` 与 `\citet`/`\citep` 混用、残留 `TODO`/`FIXME`/红字批注、`%` 与百分点（`pp`）歧义以及小数位数混用。
+- [`check_figures_tables.py`](ai-paper-writing/scripts/check_figures_tables.py)：检查 `figure`/`figure*`/`table`/`table*` 是否缺失或未引用 `\label`、`\label` 误置于 `\caption` 之前、图注/表注过短、表格含竖线 `|` 或使用 `\hline` 而非 `booktabs`，以及 `\includegraphics` 引用 `.png`/`.jpg` 位图时的矢量 `.pdf` 建议提示。
+
+### 🎨 开箱即用的科研绘图与三线表资产（`assets/`）
+
+- [`academic_plot.mplstyle`](ai-paper-writing/assets/academic_plot.mplstyle)：Okabe-Ito 色盲友好调色板、隐藏上/右边框、淡灰细网格、适配顶会 100% 缩放的字号与线宽、默认矢量嵌字（`pdf.fonttype: 42`）与紧凑边距。
+- [`plot_helpers.py`](ai-paper-writing/assets/plot_helpers.py)：极简辅助函数（延迟/可选导入 `matplotlib`），内置 NeurIPS / ICML / CVPR / ACL / IEEE 单双栏图幅换算（`set_figsize`）、坐标轴清理（`style_axes`）、零基线分组柱图（`plot_grouped_bars`）、灰度可辨哑铃点图（`plot_dumbbell`）以及误差棒与样本数（`n=...`）标注。
+- [`table_booktabs_template.tex`](ai-paper-writing/assets/table_booktabs_template.tex)：标准无竖线 `booktabs` 三线表模板，单位和优劣方向（`↑`/`↓`）放表头，仅在同一协议内标最优加粗与次优下划线。
+
+### 🔗 跨技能协同与独立评测集
+
+- **与起草类技能串联**：可先使用 `Best-Paper-Writing-Skill` 等重型起草技能生成初稿，再交给 `ai-paper-writing` 执行四项轻量复核——（1）过度宣称降温、（2）单次实验与多部件消融归因拆解、（3）失败案例与边界声明补全、（4）四端数字一致核对（数据源 → 图表 → 图注 → 正文与附录）。
+- **独立评测集**：仓库根目录提供 [`evals/`](evals/README.md) 四组脱敏自拟评测用例与自动化检查脚本（`python3 evals/run_evals.py`），不打进 `ai-paper-writing/` 安装包以保持技能精简。
+
+<a name="install"></a>
+
+## 📦 安装 v0.2.0 · 四选一
+
+<a name="installer"></a>
+
+### 🚀 一键安装脚本（`install.sh`）
+
+拉取 `v0.2.0` 标签后运行 [`install.sh`](install.sh)，仅安装 `ai-paper-writing/` 技能本体。默认遇到已存在路径（含符号链接）拒绝覆盖，需显式传入 `--force` 才替换，安装后自动逐文件校验 SHA-256。
+
+```sh
+git clone --branch v0.2.0 --depth 1 https://github.com/ChangyuZeng/ai-paper-writing.git /tmp/ai-paper-writing
+cd /tmp/ai-paper-writing
+
+./install.sh --codex              # ${CODEX_HOME:-$HOME/.codex}/skills/ai-paper-writing
+./install.sh --claude             # $HOME/.claude/skills/ai-paper-writing
+./install.sh --agents             # $HOME/.agents/skills/ai-paper-writing
+./install.sh --kimi               # $HOME/.kimi-code/skills/ai-paper-writing（已有 ~/.kimi/skills 时自动兼容）
+./install.sh --all                # 一次安装到以上四个用户目录
+./install.sh --project            # 安装到当前项目的 ./.claude/skills 与 ./.agents/skills
+./install.sh --codex --force      # 显式覆盖已有安装
+```
 
 <a name="agent"></a>
 
@@ -100,45 +148,45 @@ $ai-paper-writing 请核查图注 “The model halves the failure rate”。
 复制给有联网和本地写入权限的 Agent。
 
 ```text
-从 https://github.com/ChangyuZeng/ai-paper-writing 取 v0.1.0 标签，
+从 https://github.com/ChangyuZeng/ai-paper-writing 取 v0.2.0 标签，
 在临时目录检查，不执行仓库脚本。
 仅将 ai-paper-writing/ 子目录的内容安装到
 ${CODEX_HOME:-$HOME/.codex}/skills/ai-paper-writing/
 目标已存在（含符号链接）就停止，不覆盖、合并或嵌套。
 新建目标并复制内容，逐一比对 SKILL.md、LICENSE、
-NOTICE.md、references/writing.md 和 references/figures.md 与原件。
+NOTICE.md、references/、scripts/ 和 assets/ 与原件。
 报告路径、版本和核对结果。
 ```
 
 <a name="terminal"></a>
 
-### 💻 终端
+### 💻 Codex 终端
 
-macOS / Linux · POSIX shell · Python 3 · 需联网且有下列本地 [Codex 安装器](https://developers.openai.com/codex/skills/)。目标已存在时会退出。找不到脚本时请用 ZIP。
+macOS / Linux · POSIX shell · Python 3 · 需联网且有下列本地 [Codex 安装器](https://developers.openai.com/codex/skills/)。目标已存在时会退出。找不到脚本时请改用 `install.sh` 或 ZIP。
 
 ```sh
 python3 "${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-installer/scripts/install-skill-from-github.py" \
-  --repo ChangyuZeng/ai-paper-writing --ref v0.1.0 --path ai-paper-writing
+  --repo ChangyuZeng/ai-paper-writing --ref v0.2.0 --path ai-paper-writing
 ```
 
 <a name="zip"></a>
 
 ### 🗂️ ZIP
 
-1. [下载 v0.1.0](https://github.com/ChangyuZeng/ai-paper-writing/releases/download/v0.1.0/ai-paper-writing-0.1.0.zip)，解压到空目录。
-2. 打开或创建 `~/.codex/skills/`（自定义时用 `$CODEX_HOME/skills/`）。已有同名项 `ai-paper-writing` 就停止。
-3. 将直接包含 `SKILL.md`、`references/`、`LICENSE` 和 `NOTICE.md` 的内层 `ai-paper-writing` 文件夹整体放进去。
+1. [下载 v0.2.0](https://github.com/ChangyuZeng/ai-paper-writing/releases/download/v0.2.0/ai-paper-writing-0.2.0.zip)，解压到空目录。
+2. 打开或创建对应 Agent 的技能目录（例如 `~/.codex/skills/`、`~/.claude/skills/`、`~/.agents/skills/` 或 `~/.kimi-code/skills/`）。已有同名项 `ai-paper-writing` 就停止。
+3. 将包含 `SKILL.md`、`references/`、`scripts/`、`assets/`、`LICENSE` 和 `NOTICE.md` 的 `ai-paper-writing/` 文件夹整体放进去。
 
 ### ✅ 首次调用
 
-确认 `skills/ai-paper-writing/SKILL.md` 存在且没有多嵌套一层。新开 Codex 会话试用示例 2，预期会指出缺少等预算对照。
+确认 `skills/ai-paper-writing/SKILL.md` 存在且没有多嵌套一层。新开会话试用示例 2，预期会指出缺少等预算对照。
 
 <a name="credits"></a>
 
 ## 📚 署名与许可
 
-ChangyuZeng 将普林斯顿大学 Zhuang Liu Lab 的 [Zhuang Liu](https://liuzhuang13.github.io/)（liuzhuang13）所著 [Writing Guide](https://github.com/zlab-princeton-internal/writing-guide/tree/a5977531beadef318079e446663279f99b07744d) 和 [Figure & Table Guide](https://github.com/zlab-princeton-internal/figure-guide/tree/fe165c7f57435746b57cd152ecc771f93e936ebd) 改编为中文工作流，新增证据核对与原创教学场景。`assets/` 中四张中英文对比图原样取自后者的图 3 和图 9。改编不代表原作者背书。
+ChangyuZeng 将普林斯顿大学 Zhuang Liu Lab 的 [Zhuang Liu](https://liuzhuang13.github.io/)（liuzhuang13）所著 [Writing Guide](https://github.com/zlab-princeton-internal/writing-guide/tree/a5977531beadef318079e446663279f99b07744d) 和 [Figure & Table Guide](https://github.com/zlab-princeton-internal/figure-guide/tree/fe165c7f57435746b57cd152ecc771f93e936ebd) 改编为中文工作流，新增证据核对与原创教学场景。`assets/` 中四张中英文对比图原样取自后者的图 3 和图 9。v0.2.0 新增的静态审查脚本、绘图与三线表模板、安装脚本与评测用例均为 ChangyuZeng 原创。改编不代表原作者背书。
 
 Writing Guide 致谢 Simon Peyton Jones、Bill Freeman、Jitendra Malik、Jia-Bin Huang 和 Andrej Karpathy。
 
-[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · 分享时保留署名、许可链接并说明改动。不提供担保。[许可全文](LICENSE) · [安装包署名](ai-paper-writing/NOTICE.md)
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · 分享时保留署名、许可链接并说明改动。不提供担保。[许可全文](LICENSE) · [安装包署名](ai-paper-writing/NOTICE.md) · [更新日志](CHANGELOG.md)
