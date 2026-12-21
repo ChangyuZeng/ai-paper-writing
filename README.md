@@ -1,107 +1,144 @@
 <div align="center">
 
-# AI Paper Writing
+# 📝 AI Paper Writing
 
-**把 AI 论文里的每个结论写到证据能支持的程度，从摘要到图注。**
+English | [简体中文](README_zh.md)
 
-[![Release v0.1.0](https://img.shields.io/badge/release-v0.1.0-2459a6)](https://github.com/ChangyuZeng/ai-paper-writing/releases/tag/v0.1.0) [![CC BY 4.0](https://img.shields.io/badge/license-CC_BY_4.0-087568)](ai-paper-writing/LICENSE)
+**Keep every claim within the evidence, from abstract to caption.**
 
-[Agent 安装](#agent) · [终端安装](#terminal) · [手动 ZIP](#zip) · [看示例](#examples) · [English](#english)
+[![Release v0.1.0](https://img.shields.io/badge/release-v0.1.0-2459a6)](https://github.com/ChangyuZeng/ai-paper-writing/releases/tag/v0.1.0) [![CC BY 4.0](https://img.shields.io/badge/license-CC_BY_4.0-087568)](LICENSE)
+
+[Examples](#examples) · [Agent](#agent) · [Terminal](#terminal) · [ZIP](#zip) · [Credits](#credits)
 
 </div>
 
-给 Codex 一段原稿、一张图或一组实验读数。默认用中文解释问题，给出英文候选稿，保留数字、LaTeX 和引用键。缺少对照或原图时，会标明哪些判断仍需作者核实。
+Give Codex a draft, a figure or a results table. The [skill](ai-paper-writing/SKILL.md) proposes English edits, preserves numbers, LaTeX and citation keys, and flags missing evidence. Feedback defaults to Chinese. Ask for English as in the prompts below.
 
-## Examples
+<a name="examples"></a>
 
-以下为虚构教学案例。
+## 🧪 Five ways to review a paper
 
-### 01　摘要里的因果归因
+The prompts and numerical scenarios below are illustrative. Linked guide excerpts and figures are credited separately.
 
-> **原稿**　Our sampler improves accuracy from 74% to 78%.
+### 🧭 1. Give the introduction a question
 
-同一验证集上，新采样器和两倍训练预算一起启用。只换采样器的结果还没测。
-
-> **建议稿**　On the validation set, accuracy rose from 74% to 78% when we switched samplers and doubled the training budget.
-
-**还差哪一步？** 固定训练预算再比较两种采样器，才能单独讨论采样器的贡献。
-
-### 02　图注里的分母
-
-> **原图注**　The model halves the failure rate.
-
-图中只画了失败次数。A 失败 12 次，共 120 次测试。B 失败 6 次，共 60 次测试。
-
-> **建议图注**　Both models failed on 10% of trials (A, 12/120; B, 6/60).
-
-把纵轴改为 **Failure rate (%)**，两根柱都画到 10%，柱顶标出各自的分子和分母。正文同步撤回“失败率减半”的说法。
-
-## 安装 · Choose one
-
-任选一种安装 v0.1.0。三种方式都只装仓库内的 [ai-paper-writing](ai-paper-writing/) 子目录。同名目录已存在时停止，避免覆盖或嵌套。
-
-### Agent
-
-把整段交给有联网和本地写入权限的 Agent。
+[Writing Guide · G.3](https://github.com/zlab-princeton-internal/writing-guide/tree/a5977531beadef318079e446663279f99b07744d) — “Tell a story with a conflict.” Start with the tradeoff a reader needs to understand.
 
 ```text
-请从 https://github.com/ChangyuZeng/ai-paper-writing 取 v0.1.0 标签，
-仅安装仓库中的 ai-paper-writing/ 子目录，不执行仓库脚本。
-目标为 $CODEX_HOME/skills/ai-paper-writing/，CODEX_HOME 未设或为空时
-用 ~/.codex/skills/ai-paper-writing/。目标已存在（含符号链接）就停止并报告，
-不要覆盖、合并或嵌套。先在临时目录检查来源，再新建目标并复制子目录内容。
-核对目标下的 SKILL.md、references/writing.md、references/figures.md、
-LICENSE 和 NOTICE.md 与原件一致，报告安装路径、版本和核对结果。
+$ai-paper-writing Rebuild my introduction in English. Reranking improves recall
+but exceeds our 50 ms budget. We propose selective reranking. No results yet.
+Give a three-paragraph outline and one research question.
 ```
 
-### Terminal
+**Output** · Explain why recall matters, show where latency blocks deployment, then ask whether selective reranking can meet the budget without sacrificing recall. Leave the answer open.
 
-macOS / Linux · POSIX shell · Python 3 · 需联网且本机有下列 [Codex 安装器](https://developers.openai.com/codex/skills/)。脚本不存在时改用 ZIP。已有同名安装时安装器会退出。
+### ✂️ 2. Tighten an abstract without adding causality
+
+[Writing Guide · L.1](https://github.com/zlab-princeton-internal/writing-guide/tree/a5977531beadef318079e446663279f99b07744d) gives two edits. Keep the qualifications that change the meaning.
+
+| Before | After |
+| --- | --- |
+| xx is a method that does ... | xx does ... |
+| in order to | to |
+
+```text
+$ai-paper-writing Edit this abstract sentence and explain in English.
+“Our sampler improves accuracy from 74% to 78%.”
+We also doubled the training budget on the same split. What control is missing?
+```
+
+> Accuracy rose from 74% to 78% when we switched samplers and doubled the training budget.
+
+**Next check** · Compare samplers at equal budgets before attributing the gain to sampling alone.
+
+### 🔀 3. Sketch the mechanism behind a busy diagram
+
+![Detailed training pipeline and compact student–teacher diagram](assets/compare_pipeline_en.png)
+
+[Figure & Table Guide · Fig. 3](https://github.com/zlab-princeton-internal/figure-guide/blob/fe165c7f57435746b57cd152ecc771f93e936ebd/examples/compare_pipeline_en.png) · Zhuang Liu · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · unchanged
+
+```text
+$ai-paper-writing Review the attached training diagram in English.
+Separate forward passes from teacher updates. What belongs in the appendix?
+```
+
+**Layout** · Follow the right panel. Route two views to student and teacher, then compare outputs. Draw the exponential moving average update from student to teacher as a dashed arrow. Move crop settings and the learning rate schedule to the appendix.
+
+### 📊 4. Make a results table easier to compare
+
+![Dense ruled table and aligned columns with units](assets/compare_table_en.png)
+
+[Figure & Table Guide · Fig. 9](https://github.com/zlab-princeton-internal/figure-guide/blob/fe165c7f57435746b57cd152ecc771f93e936ebd/examples/compare_table_en.png) · Zhuang Liu · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · unchanged
+
+```text
+$ai-paper-writing Review my attached ImageNet table in English. Keep every value.
+Suggest headers, spacing and emphasis. Flag any change in precision.
+```
+
+**Review** · Align numeric columns, remove vertical rules and put units in headers. Highlight the best comparable accuracy. The example rounds 76.13 to 76.1. Ask before changing precision in the manuscript.
+
+### 🔎 5. Audit the plot, caption and appendix
+
+[Writing Guide · AP.4](https://github.com/zlab-princeton-internal/writing-guide/tree/a5977531beadef318079e446663279f99b07744d) asks authors to reconcile appendix references and numbers. Apply that check to the denominator behind each bar.
+
+```text
+$ai-paper-writing Audit “The model halves the failure rate” in English.
+The plot shows 12 vs 6 failures. Appendix B reports A 12/120 and B 6/60.
+Give a corrected caption, axis label and a change for the main text.
+```
+
+> Both models failed on 10% of trials (A, 12/120 and B, 6/60).
+
+**Correction** · Plot both bars at 10% under **Failure rate (%)**, label the counts and denominators, and retract the claim of a lower rate in the text.
+
+## 📦 Install v0.1.0 · Choose one route
+
+<a name="agent"></a>
+
+### 🤖 Agent
+
+Paste into an agent with network and local write access.
+
+```text
+Fetch tag v0.1.0 from https://github.com/ChangyuZeng/ai-paper-writing
+in a temporary directory. Inspect it without running repository scripts.
+Install only the ai-paper-writing/ subdirectory into
+${CODEX_HOME:-$HOME/.codex}/skills/ai-paper-writing/
+Stop if that path exists, including a symlink. Do not merge or nest folders.
+Create the destination and copy the contents. Compare SKILL.md, LICENSE,
+NOTICE.md, references/writing.md and references/figures.md against the source.
+Report the path, version and verification results.
+```
+
+<a name="terminal"></a>
+
+### 💻 Terminal
+
+macOS / Linux · POSIX shell · Python 3 · Internet access. Requires the local [Codex installer](https://developers.openai.com/codex/skills/) below. It stops if the target exists. Use ZIP if the script is missing.
 
 ```sh
 python3 "${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-installer/scripts/install-skill-from-github.py" \
   --repo ChangyuZeng/ai-paper-writing --ref v0.1.0 --path ai-paper-writing
 ```
 
-### ZIP
+<a name="zip"></a>
 
-1. [下载 v0.1.0 ZIP](https://github.com/ChangyuZeng/ai-paper-writing/releases/download/v0.1.0/ai-paper-writing-0.1.0.zip)，解压到空目录。
-2. 找到直接包含 `SKILL.md` 的 `ai-paper-writing` 文件夹。打开 `~/.codex/skills/`（自定义时用 `$CODEX_HOME/skills/`），没有则创建。
-3. 确认没有同名项后，把整个文件夹放进去。保留 `references/`、`LICENSE` 和 `NOTICE.md`。
+### 🗂️ ZIP
 
-## 首次调用
+1. [Download v0.1.0](https://github.com/ChangyuZeng/ai-paper-writing/releases/download/v0.1.0/ai-paper-writing-0.1.0.zip) and extract into an empty folder.
+2. Open or create `~/.codex/skills/` (or `$CODEX_HOME/skills/` if configured). Stop if an entry named `ai-paper-writing` exists.
+3. Copy the inner `ai-paper-writing` folder containing `SKILL.md`, `references/`, `LICENSE` and `NOTICE.md` into that directory.
 
-确认 `skills/ai-paper-writing/SKILL.md` 直接可见，目录名只出现一次。新开 Codex 会话，复制下面的例子。
+### ✅ First run
 
-```text
-$ai-paper-writing 请改写 “Our sampler improves accuracy from 74% to 78%.”
-同一验证集，新采样器的训练预算翻倍。保留数字，给英文改稿和中文补证建议。
-```
+Check that `skills/ai-paper-writing/SKILL.md` exists without an extra folder level. Open a new Codex session and try prompt 2. Expect a request for an equal-budget comparison.
 
-预期会同时提到两处变化，并指出缺少等预算对照。审图时可附上图、图注和原始数据，要求逐项核对。
+<a name="credits"></a>
 
-## English
+## 📚 Credits and license
 
-Review AI papers for unsupported claims and mismatches between figures and captions. Use the [terminal command](#terminal) on macOS or Linux with Python 3 and the bundled Codex installer, or [download the ZIP](https://github.com/ChangyuZeng/ai-paper-writing/releases/download/v0.1.0/ai-paper-writing-0.1.0.zip). Extract it and copy the inner `ai-paper-writing` folder into `~/.codex/skills/` (or `$CODEX_HOME/skills/`). Stop if the destination exists. Check that [SKILL.md](ai-paper-writing/SKILL.md) sits directly inside the installed folder. Start a new Codex session and try this prompt.
+ChangyuZeng adapted [Writing Guide](https://github.com/zlab-princeton-internal/writing-guide/tree/a5977531beadef318079e446663279f99b07744d) and [Figure & Table Guide](https://github.com/zlab-princeton-internal/figure-guide/tree/fe165c7f57435746b57cd152ecc771f93e936ebd) by [Zhuang Liu](https://liuzhuang13.github.io/) (liuzhuang13), Zhuang Liu Lab at Princeton University, into Chinese workflows with evidence checks and original teaching scenarios. The four localized comparison images in `assets/` are unchanged copies of Figs. 3 and 9 from the latter guide. No endorsement implied.
 
-```text
-$ai-paper-writing Check “The model halves the failure rate.”
-A failed 12/120 trials and B failed 6/60. Suggest a caption and axis label in English.
-```
+Writing Guide acknowledges Simon Peyton Jones, Bill Freeman, Jitendra Malik, Jia-Bin Huang and Andrej Karpathy.
 
-Expect equal rates of 10% and a label that distinguishes rates from counts. Verify the suggestions against your data.
-
-## Attribution and license / 署名与许可
-
-改编者 · Adaptation by ChangyuZeng.
-
-Adapted from two guides by [Zhuang Liu](https://liuzhuang13.github.io/) (liuzhuang13), Zhuang Liu Lab @ Princeton University, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-
-- [Writing Guide](https://github.com/zlab-princeton-internal/writing-guide/tree/a5977531beadef318079e446663279f99b07744d) · a5977531beadef318079e446663279f99b07744d
-- [Figure & Table Guide](https://github.com/zlab-princeton-internal/figure-guide/tree/fe165c7f57435746b57cd152ecc771f93e936ebd) · fe165c7f57435746b57cd152ecc771f93e936ebd
-
-重组并改写为中文工作流，新增证据核对、图文一致性检查和虚构教学案例。This independent adaptation reorganizes and paraphrases the guidance, adding evidence checks, cross-checks and original fictional examples. No endorsement implied. Upstream illustrations, code, templates and separately credited materials are excluded. Writing Guide acknowledges Simon Peyton Jones, Bill Freeman, Jitendra Malik, Jia-Bin Huang and Andrej Karpathy.
-
-This adaptation is licensed under CC BY 4.0 and provided without warranties. Retain credit, link the license and indicate changes when sharing.
-
-[Full license](ai-paper-writing/LICENSE) · [Installed credits](ai-paper-writing/NOTICE.md)
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · Retain credit, link the license and indicate changes. Provided without warranties. [License text](LICENSE) · [Installed skill credits](ai-paper-writing/NOTICE.md)
