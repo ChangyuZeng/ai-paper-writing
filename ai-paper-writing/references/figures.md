@@ -19,3 +19,11 @@
 
 - 提供 `.tex` 文件时，可先运行 `python3 scripts/check_figures_tables.py <path> [--json]`，批量检查缺失或未引用的 `\label`、`\label` 置于 `\caption` 之前、过短图注、含竖线 `|` 或 `\hline` 的表格以及 `\includegraphics` 引用 `.png`/`.jpg` 位图的提示。
 - 绘制科研图可直接加载 [academic_plot.mplstyle](../assets/academic_plot.mplstyle) 与 [plot_helpers.py](../assets/plot_helpers.py)（Okabe-Ito 色盲友好配色、无上右边框、顶会单双栏图幅换算、零基线分组柱图与哑铃点图、误差棒样本数标注、Type 42 矢量嵌字 PDF）；排版三线表可直接参考 [table_booktabs_template.tex](../assets/table_booktabs_template.tex)。
+
+## 数字冲突与检查范围
+
+先对齐版本、方法、划分、协议、指标和分母。开发集与测试集的不同读数不能直接判冲突，也不能据此算增益。逐项查数据源、图表、图注、正文与附录，未见某一端就标出核验边界。
+
+例如同一设置下图和正文为 84.2%，图注为 82.4%，基线为 80.0%。两种差值分别是 4.2 和 2.4 个百分点。不要按多数选值，也不要写成相对提高 4.2%。请求对应版本的原始导出，暂停该增幅结论，其他图表照常检查。
+
+静态预检只覆盖源文件结构。跨文件检查要包含定义与引用两端，零告警不能证明读数一致或成图可读。缺少绘图库时可给布局或代码，并注明未渲染，不自动安装。

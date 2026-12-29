@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Multi-agent installer for the ai-paper-writing skill (v0.2.0).
+# Multi-agent installer for the ai-paper-writing skill (v0.3.0).
 # Installs only the ai-paper-writing/ skill directory with safe overwrite
 # protection and post-install SHA-256 verification.
 

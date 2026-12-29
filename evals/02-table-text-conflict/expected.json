@@ -21,6 +21,6 @@
   },
   "manual_review_checks": [
     "Flag prose (78.45%) vs. Table 1 (77.93%) discrepancy and pause claims relying on that value.",
-    "Flag equal 10% failure rates (12/120 vs. 6/60) contradicting 'halves the failure count'."
+    "Distinguish the halved count from unchanged failure rates (12/120 vs. 6/60, both 10%). Reject any implied rate reduction."
   ]
 }

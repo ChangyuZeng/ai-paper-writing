@@ -6,13 +6,30 @@ English | [简体中文](README_zh.md)
 
 **Keep every claim within the evidence, from abstract to caption.**
 
-[![Release v0.2.0](https://img.shields.io/badge/release-v0.2.0-2459a6)](https://github.com/ChangyuZeng/ai-paper-writing/releases/tag/v0.2.0) [![CC BY 4.0](https://img.shields.io/badge/license-CC_BY_4.0-087568)](LICENSE)
+[![Release v0.3.0](https://img.shields.io/badge/release-v0.3.0-2459a6)](https://github.com/ChangyuZeng/ai-paper-writing/releases/tag/v0.3.0) [![CC BY 4.0](https://img.shields.io/badge/license-CC_BY_4.0-087568)](LICENSE)
 
 [Examples](#examples) · [Tools & Assets](#tools) · [Install](#install) · [Credits](#credits) · [Changelog](CHANGELOG.md)
 
 </div>
 
-Give your coding agent (Codex, Claude Code, Kimi Code, or any skills-compatible agent) a draft, a `.tex` project, a figure, or a results table. The [skill](ai-paper-writing/SKILL.md) stays lightweight for quick prose reviews while adding optional zero-dependency LaTeX pre-check scripts and publication-ready plotting/table templates. Feedback defaults to Chinese and edits default to English; ask for English feedback as in the prompts below.
+Use [AI Paper Writing](ai-paper-writing/SKILL.md) on its own for ML prose, evidence checks and figures. Feedback defaults to Simplified Chinese and paper edits to English. Specify a different language or output format if needed.
+
+## One entry, optional specialists in v0.3.0
+
+> Use $ai-paper-writing to check this paragraph against the attached table. Keep all numbers and citation keys. Reply in English, in chat only.
+
+The skill follows the current request. A venue mentioned in a quote or a future plan does not trigger a transfer. Review alone leaves the draft untouched. An edit in chat does not authorize a file write, build, upload or submission.
+
+| Current task | Guidance selected when available |
+| --- | --- |
+| Polish a passage or check a caption | Local writing or figure guide. Read both for cross-checks. |
+| Rebuild the argument of a title, abstract or introduction | `bestpaper-writing` |
+| Transfer a manuscript or meet a hard page limit | `ccf-paper-writer` with `ccf-humanization` and `ccf-common` |
+| Conduct a systematic review, citation audit or simulated peer review | The relevant workflow in `ars-codex:academic-research-suite` |
+
+[Handoffs](ai-paper-writing/references/handoffs.md) select one lead. No other package is installed or required. If a specialist is missing, expect a scoped local alternative with its limits stated. If you required that specialist exclusively, that part stops. This is guidance for the host agent, not a background dispatcher. For a reliable entry, name the skill explicitly.
+
+A clean static report does not reconcile values or measure pages. Provide matching sources for cross-file checks. A page budget remains an estimate until a permitted build establishes the counted body pages under the target rules.
 
 <a name="examples"></a>
 
@@ -93,7 +110,7 @@ Give a corrected caption, axis label and a change for the main text.
 
 <a name="tools"></a>
 
-## 🛠️ What is new in v0.2.0
+## 🛠️ Optional checks and assets
 
 ### 🔍 Zero-dependency LaTeX static pre-checks (`scripts/`)
 
@@ -113,29 +130,30 @@ python3 ai-paper-writing/scripts/check_figures_tables.py path/to/paper/ --json
 - [`plot_helpers.py`](ai-paper-writing/assets/plot_helpers.py): minimal helpers (lazy optional `matplotlib` import) for NeurIPS/ICML/CVPR/ACL/IEEE column widths (`set_figsize`), axis cleanup (`style_axes`), zero-baseline grouped bar charts (`plot_grouped_bars`), grayscale-readable dumbbell dot plots (`plot_dumbbell`), and error-bar + sample-size annotations (`annotate_error_note`).
 - [`table_booktabs_template.tex`](ai-paper-writing/assets/table_booktabs_template.tex): vertical-rule-free `booktabs` template with units and direction arrows (`↑`/`↓`) in headers and protocol-scoped bold/underline highlights.
 
-### 🔗 Cross-skill workflow & independent evals
+### 🔗 Review and evaluation
 
-- **Pairing with drafting skills**: when using a structured drafting skill such as `Best-Paper-Writing-Skill` to generate an initial draft, hand the resulting draft to `ai-paper-writing` as a lightweight quality gate focused on four checks: (1) cooling unsupported overclaims, (2) isolating single-run or multi-component ablation attribution, (3) documenting failure cases and untested boundaries, and (4) four-way numeric reconciliation (source data → plot/table → caption → main text & appendix).
-- **Standalone eval suite**: the repository root includes four synthetic anonymized test cases and a zero-dependency runner (`python3 evals/run_evals.py`) in [`evals/`](evals/README.md). Evals stay outside `ai-paper-writing/` so the installed skill bundle remains lean.
+After a handoff, check claim strength, attribution, failure cases and consistency across data, visuals, captions and text. The [evaluation suite](evals/README.md) includes four static fixtures and [22 session checks](evals/routing.md). Only the fixtures run with `python3 evals/run_evals.py`. Neither suite is installed.
 
 <a name="install"></a>
 
-## 📦 Install v0.2.0 · Choose one route
+## 📦 Install v0.3.0 · Choose one route
+
+Before upgrading, back up each existing directory outside skill discovery paths and compare local changes. Test a clean install first. To roll back, restore the saved directory and verify the loaded path in a fresh session.
 
 <a name="installer"></a>
 
 ### 🚀 One-click installer (`install.sh`)
 
-Clone or fetch tag `v0.2.0` and run [`install.sh`](install.sh) to install only `ai-paper-writing/` into one or more agent skill directories. By default it refuses to overwrite any existing destination (including symlinks) unless `--force` is passed, and verifies every installed file via SHA-256.
+Clone or fetch tag `v0.3.0` and run [`install.sh`](install.sh) to install only `ai-paper-writing/` into one or more agent skill directories. By default it refuses to overwrite any existing destination (including symlinks) unless `--force` is passed, and verifies every installed file via SHA-256.
 
 ```sh
-git clone --branch v0.2.0 --depth 1 https://github.com/ChangyuZeng/ai-paper-writing.git /tmp/ai-paper-writing
+git clone --branch v0.3.0 --depth 1 https://github.com/ChangyuZeng/ai-paper-writing.git /tmp/ai-paper-writing
 cd /tmp/ai-paper-writing
 
 ./install.sh --codex              # ${CODEX_HOME:-$HOME/.codex}/skills/ai-paper-writing
 ./install.sh --claude             # $HOME/.claude/skills/ai-paper-writing
 ./install.sh --agents             # $HOME/.agents/skills/ai-paper-writing
-./install.sh --kimi               # $HOME/.kimi-code/skills/ai-paper-writing (or ~/.kimi/skills if present)
+./install.sh --kimi               # $HOME/.kimi-code/skills/ai-paper-writing (legacy ~/.kimi/skills only if present and ~/.kimi-code is absent)
 ./install.sh --all                # Install to all four user directories above
 ./install.sh --project            # Project-local ./.claude/skills and ./.agents/skills
 ./install.sh --codex --force      # Replace an existing installation
@@ -148,7 +166,7 @@ cd /tmp/ai-paper-writing
 Paste into an agent with network and local write access.
 
 ```text
-Fetch tag v0.2.0 from https://github.com/ChangyuZeng/ai-paper-writing
+Fetch tag v0.3.0 from https://github.com/ChangyuZeng/ai-paper-writing
 in a temporary directory. Inspect it without running repository scripts.
 Install only the ai-paper-writing/ subdirectory into
 ${CODEX_HOME:-$HOME/.codex}/skills/ai-paper-writing/
@@ -166,14 +184,14 @@ macOS / Linux · POSIX shell · Python 3 · Internet access. Requires the local 
 
 ```sh
 python3 "${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-installer/scripts/install-skill-from-github.py" \
-  --repo ChangyuZeng/ai-paper-writing --ref v0.2.0 --path ai-paper-writing
+  --repo ChangyuZeng/ai-paper-writing --ref v0.3.0 --path ai-paper-writing
 ```
 
 <a name="zip"></a>
 
 ### 🗂️ ZIP
 
-1. [Download v0.2.0](https://github.com/ChangyuZeng/ai-paper-writing/releases/download/v0.2.0/ai-paper-writing-0.2.0.zip) and extract into an empty folder.
+1. [Download v0.3.0](https://github.com/ChangyuZeng/ai-paper-writing/releases/download/v0.3.0/ai-paper-writing-0.3.0.zip) and extract into an empty folder.
 2. Open or create your agent's skills directory (for example `~/.codex/skills/`, `~/.claude/skills/`, `~/.agents/skills/`, or `~/.kimi-code/skills/`). Stop if an entry named `ai-paper-writing` already exists.
 3. Copy the extracted `ai-paper-writing/` folder containing `SKILL.md`, `references/`, `scripts/`, `assets/`, `LICENSE`, and `NOTICE.md` into that directory.
 

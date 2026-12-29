@@ -2,6 +2,13 @@
 
 All notable changes to `ai-paper-writing` are documented in this file.
 
+## [v0.3.0] - 2026-12-29
+
+- Added a single entry for local manuscript work and optional, task-specific [handoffs](ai-paper-writing/references/handoffs.md). One lead owns each edit. Missing specialists have bounded alternatives unless explicitly required.
+- Clarified permissions, numeric conflicts, cross-file context, and the difference between estimated page budgets and compiled body pages.
+- Added [22 synthetic requests](evals/routing.md) covering selection, missing prerequisites, negative instructions and review boundaries. Corrected the manual check for failure counts versus rates in the existing table example.
+- Kept the static tools, assets and installer interface unchanged. No new runtime dependency.
+
 ## [v0.2.0] - 2026-12-21
 
 ### Added

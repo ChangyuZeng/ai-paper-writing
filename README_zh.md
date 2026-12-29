@@ -6,13 +6,30 @@
 
 **从摘要到图注，让每项主张都有证据支撑。**
 
-[![Release v0.2.0](https://img.shields.io/badge/release-v0.2.0-2459a6)](https://github.com/ChangyuZeng/ai-paper-writing/releases/tag/v0.2.0) [![CC BY 4.0](https://img.shields.io/badge/license-CC_BY_4.0-087568)](LICENSE)
+[![Release v0.3.0](https://img.shields.io/badge/release-v0.3.0-2459a6)](https://github.com/ChangyuZeng/ai-paper-writing/releases/tag/v0.3.0) [![CC BY 4.0](https://img.shields.io/badge/license-CC_BY_4.0-087568)](LICENSE)
 
 [使用示例](#examples) · [脚本与模板](#tools) · [安装方式](#install) · [署名](#credits) · [更新日志](CHANGELOG.md)
 
 </div>
 
-把草稿、`.tex` 项目、图或实验表交给你的 AI 编程助手（Codex、Claude Code、Kimi Code 或其他支持 Skills 的 Agent）。[技能](ai-paper-writing/SKILL.md) 在日常文字审改中保持轻量直出，同时在 v0.2.0 新增可选的零依赖 LaTeX 静态预检脚本与开箱科研绘图/三线表模板。默认用中文解释、用英文改稿，保留数字、LaTeX 和引用键，指出证据缺口；也可指定其他语言。
+[AI Paper Writing](ai-paper-writing/SKILL.md) 可独立完成论文写作、证据检查和配图。默认用简体中文解释，用英文改稿，可另行指定语言和格式。
+
+## v0.3.0 统一入口，按需协作
+
+> 请用 $ai-paper-writing 对照附表检查这一段，保留数字和引用键，只在聊天中回复。
+
+按本轮要求选择材料。引文里的投稿计划或下一轮任务不会成为本轮指令。只审稿就不改稿。聊天改写不授权写文件、编译、上传或投稿。
+
+| 当前任务 | 可用时选用的指南 |
+| --- | --- |
+| 局部润色、核对图注 | 按需读本地稿件或图表指南，跨图文才并读 |
+| 重构标题、摘要或引言的叙事 | `bestpaper-writing` |
+| 整稿转投或硬页限 | `ccf-paper-writer` 及前置 `ccf-humanization`、`ccf-common` |
+| 系统综述、系统核引或模拟审稿 | `ars-codex:academic-research-suite` 中对应的单一工作流 |
+
+[协作指南](ai-paper-writing/references/handoffs.md) 每次选一位主笔。外部包均为可选项，不会随本技能安装。缺包时说明限制并给本地替代；指定只能用某包时，缺包就停止该分支。这些指引由宿主 Agent 理解和执行，不会启动后台调度。要明确选用本入口，可直接点名。
+
+静态零告警无法证明读数一致或满足页限。检查跨文件引用须提供定义和引用两端；未获准编译或缺少模板、引擎时，只给篇幅估算。正文页数须结合目标计页规则和实际构建结果核验。
 
 <a name="examples"></a>
 
@@ -93,7 +110,7 @@ $ai-paper-writing 请核查图注 “The model halves the failure rate”。
 
 <a name="tools"></a>
 
-## 🛠️ v0.2.0 新增能力
+## 🛠️ 可选检查与模板
 
 ### 🔍 零依赖 Python 静态预检脚本（`scripts/`）
 
@@ -113,29 +130,30 @@ python3 ai-paper-writing/scripts/check_figures_tables.py path/to/paper/ --json
 - [`plot_helpers.py`](ai-paper-writing/assets/plot_helpers.py)：极简辅助函数（延迟/可选导入 `matplotlib`），内置 NeurIPS / ICML / CVPR / ACL / IEEE 单双栏图幅换算（`set_figsize`）、坐标轴清理（`style_axes`）、零基线分组柱图（`plot_grouped_bars`）、灰度可辨哑铃点图（`plot_dumbbell`）以及误差棒与样本数（`n=...`）标注。
 - [`table_booktabs_template.tex`](ai-paper-writing/assets/table_booktabs_template.tex)：标准无竖线 `booktabs` 三线表模板，单位和优劣方向（`↑`/`↓`）放表头，仅在同一协议内标最优加粗与次优下划线。
 
-### 🔗 跨技能协同与独立评测集
+### 🔗 复核与评测
 
-- **与起草类技能串联**：可先使用 `Best-Paper-Writing-Skill` 等重型起草技能生成初稿，再交给 `ai-paper-writing` 执行四项轻量复核——（1）过度宣称降温、（2）单次实验与多部件消融归因拆解、（3）失败案例与边界声明补全、（4）四端数字一致核对（数据源 → 图表 → 图注 → 正文与附录）。
-- **独立评测集**：仓库根目录提供 [`evals/`](evals/README.md) 四组脱敏自拟评测用例与自动化检查脚本（`python3 evals/run_evals.py`），不打进 `ai-paper-writing/` 安装包以保持技能精简。
+交接后按需检查主张强度、归因、失败案例和数据到正文的一致性。[评测集](evals/README.md) 包含四组静态样例和 [22 个会话用例](evals/routing.md)。`python3 evals/run_evals.py` 只运行静态样例及配套检查。评测集不随技能安装。
 
 <a name="install"></a>
 
-## 📦 安装 v0.2.0 · 四选一
+## 📦 安装 v0.3.0 · 四选一
+
+升级前把各处原目录备份到技能发现路径之外，检查本地定制，先在空目录试装。回退时恢复对应原目录，并在新会话核对实际加载路径。
 
 <a name="installer"></a>
 
 ### 🚀 一键安装脚本（`install.sh`）
 
-拉取 `v0.2.0` 标签后运行 [`install.sh`](install.sh)，仅安装 `ai-paper-writing/` 技能本体。默认遇到已存在路径（含符号链接）拒绝覆盖，需显式传入 `--force` 才替换，安装后自动逐文件校验 SHA-256。
+拉取 `v0.3.0` 标签后运行 [`install.sh`](install.sh)，仅安装 `ai-paper-writing/` 技能本体。默认遇到已存在路径（含符号链接）拒绝覆盖，需显式传入 `--force` 才替换，安装后自动逐文件校验 SHA-256。
 
 ```sh
-git clone --branch v0.2.0 --depth 1 https://github.com/ChangyuZeng/ai-paper-writing.git /tmp/ai-paper-writing
+git clone --branch v0.3.0 --depth 1 https://github.com/ChangyuZeng/ai-paper-writing.git /tmp/ai-paper-writing
 cd /tmp/ai-paper-writing
 
 ./install.sh --codex              # ${CODEX_HOME:-$HOME/.codex}/skills/ai-paper-writing
 ./install.sh --claude             # $HOME/.claude/skills/ai-paper-writing
 ./install.sh --agents             # $HOME/.agents/skills/ai-paper-writing
-./install.sh --kimi               # $HOME/.kimi-code/skills/ai-paper-writing（已有 ~/.kimi/skills 时自动兼容）
+./install.sh --kimi               # $HOME/.kimi-code/skills/ai-paper-writing（仅已有 ~/.kimi/skills 且无 ~/.kimi-code 时使用旧目录）
 ./install.sh --all                # 一次安装到以上四个用户目录
 ./install.sh --project            # 安装到当前项目的 ./.claude/skills 与 ./.agents/skills
 ./install.sh --codex --force      # 显式覆盖已有安装
@@ -148,7 +166,7 @@ cd /tmp/ai-paper-writing
 复制给有联网和本地写入权限的 Agent。
 
 ```text
-从 https://github.com/ChangyuZeng/ai-paper-writing 取 v0.2.0 标签，
+从 https://github.com/ChangyuZeng/ai-paper-writing 取 v0.3.0 标签，
 在临时目录检查，不执行仓库脚本。
 仅将 ai-paper-writing/ 子目录的内容安装到
 ${CODEX_HOME:-$HOME/.codex}/skills/ai-paper-writing/
@@ -166,14 +184,14 @@ macOS / Linux · POSIX shell · Python 3 · 需联网且有下列本地 [Codex �
 
 ```sh
 python3 "${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-installer/scripts/install-skill-from-github.py" \
-  --repo ChangyuZeng/ai-paper-writing --ref v0.2.0 --path ai-paper-writing
+  --repo ChangyuZeng/ai-paper-writing --ref v0.3.0 --path ai-paper-writing
 ```
 
 <a name="zip"></a>
 
 ### 🗂️ ZIP
 
-1. [下载 v0.2.0](https://github.com/ChangyuZeng/ai-paper-writing/releases/download/v0.2.0/ai-paper-writing-0.2.0.zip)，解压到空目录。
+1. [下载 v0.3.0](https://github.com/ChangyuZeng/ai-paper-writing/releases/download/v0.3.0/ai-paper-writing-0.3.0.zip)，解压到空目录。
 2. 打开或创建对应 Agent 的技能目录（例如 `~/.codex/skills/`、`~/.claude/skills/`、`~/.agents/skills/` 或 `~/.kimi-code/skills/`）。已有同名项 `ai-paper-writing` 就停止。
 3. 将包含 `SKILL.md`、`references/`、`scripts/`、`assets/`、`LICENSE` 和 `NOTICE.md` 的 `ai-paper-writing/` 文件夹整体放进去。
 
