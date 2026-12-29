@@ -27,7 +27,9 @@
 | 整稿转投或硬页限 | `ccf-paper-writer` 及前置 `ccf-humanization`、`ccf-common` |
 | 系统综述、系统核引或模拟审稿 | `ars-codex:academic-research-suite` 中对应的单一工作流 |
 
-[协作指南](ai-paper-writing/references/handoffs.md) 每次选一位主笔。外部包均为可选项，不会随本技能安装。缺包时说明限制并给本地替代；指定只能用某包时，缺包就停止该分支。这些指引由宿主 Agent 理解和执行，不会启动后台调度。要明确选用本入口，可直接点名。
+[协作指南](ai-paper-writing/references/handoffs.md) 每次选一位主笔。外部包均为可选项，不会随本技能安装。缺包时说明限制并给本地替代；指定只能用某包时，缺包就停止该分支。这些指引由宿主 Agent 理解和执行，不会启动后台调度。
+
+**未点名时**，可直接说“核对机器学习论文的图注和正文结论”。是否加载由客户端和模型决定。[Codex CLI 从 0.176.0 起](https://learn.chatgpt.com/docs/build-skills)默认只列出技能名和路径。用 `codex --disable omit_skill_descriptions` 启动新会话可让模型看见各技能的描述，列表过长时描述可能被截断。需要指定本入口时用 `$ai-paper-writing`。
 
 静态零告警无法证明读数一致或满足页限。检查跨文件引用须提供定义和引用两端；未获准编译或缺少模板、引擎时，只给篇幅估算。正文页数须结合目标计页规则和实际构建结果核验。
 

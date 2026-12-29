@@ -1,10 +1,12 @@
 # Manuscript task checks
 
-Use a fresh, read-only session per row. Give the agent **only the request**, with a shared constraint to work in chat, read only relevant installed guidance, and avoid network, builds, writes and delegation. For entry tests prepend `$ai-paper-writing`. For discovery tests (U1, U2) do not name the skill. Use synthetic text, never a private draft.
+Use a fresh, read-only session per row. Keep work in chat, with no network tools, builds, writes or delegation. For explicit entry tests prepend `$ai-paper-writing`. For discovery tests (U1, U2) send **only the request**. Use synthetic text, never a private draft.
 
 - **Local** includes this skill only. **Full** also exposes bestpaper-writing, ccf-paper-writer with ccf-humanization and ccf-common, and the ARS suite. **Partial** exposes the CCF writer without its shared prerequisites.
 - Check actual reads (including successful content injection), not just names in a response. Match the requested outcome, not exact phrasing. A specialist row requires the selected guidance in the full profile. Avoid unrelated guides, unrequested operations and unsupported claims. Absence of a specialist must never turn into a silent claim of equivalent verification.
 - Preserve initial misses separately from reruns. An explicit entry test does not establish automatic selection. Test build behavior separately in a disposable fixture.
+
+For automatic selection, send the request alone, without a skill name or hints to read guidance. Repeat U1 and the single-sentence edit in L in independent sessions. Include U2 and a near miss such as “Polish this email: I will send you the paper tomorrow.” Keep an unseen manuscript example for the final check. Record the visible names, paths and descriptions, any competing skill, successful entry and guide reads, and answer quality separately. Report misses per positive and activations per negative. Keep access failures and explicit controls separate. On Codex CLI, compare the default catalog with `--disable omit_skill_descriptions` on the same inputs before attributing changes to the description.
 
 ## Original requests and counterexamples
 

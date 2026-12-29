@@ -27,7 +27,9 @@ The skill follows the current request. A venue mentioned in a quote or a future 
 | Transfer a manuscript or meet a hard page limit | `ccf-paper-writer` with `ccf-humanization` and `ccf-common` |
 | Conduct a systematic review, citation audit or simulated peer review | The relevant workflow in `ars-codex:academic-research-suite` |
 
-[Handoffs](ai-paper-writing/references/handoffs.md) select one lead. No other package is installed or required. If a specialist is missing, expect a scoped local alternative with its limits stated. If you required that specialist exclusively, that part stops. This is guidance for the host agent, not a background dispatcher. For a reliable entry, name the skill explicitly.
+[Handoffs](ai-paper-writing/references/handoffs.md) select one lead. No other package is installed or required. If a specialist is missing, expect a scoped local alternative with its limits stated. If you required that specialist exclusively, that part stops. The host agent follows this guidance without starting a background dispatcher.
+
+**For automatic selection**, try “Check the caption against the results in my ML paper.” The client and model decide whether to load the skill. [Codex CLI 0.176.0 and later](https://learn.chatgpt.com/docs/build-skills) list only names and paths by default. Start a session with `codex --disable omit_skill_descriptions` to include skill descriptions. Long lists can truncate them. Use `$ai-paper-writing` to select this skill explicitly.
 
 A clean static report does not reconcile values or measure pages. Provide matching sources for cross-file checks. A page budget remains an estimate until a permitted build establishes the counted body pages under the target rules.
 

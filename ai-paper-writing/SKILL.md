@@ -1,6 +1,6 @@
 ---
 name: ai-paper-writing
-description: Use for drafting, revising or reviewing AI/ML papers, even a single passage, claim, figure, caption or table. 适用于人工智能和机器学习论文写作、英文润色、图表设计、图注与实验结论的证据核对、转投与压页。不用于日常翻译或技能管理。
+description: Draft, edit or check AI/ML papers, even one sentence, claim or caption. 论文写作、单句润色、图表设计、图注与结论核对、转投压页。排除日常翻译、邮件、办公图表和技能管理。
 metadata:
   version: "0.3.0"
 ---
@@ -15,7 +15,7 @@ metadata:
 
 ## 按需选一位主笔
 
-- 默认独立完成。写作、润色或检查现有证据时，读[稿件指南](references/writing.md)；单独设计或核对图表、图注读[图表指南](references/figures.md)；跨图文核对才并读两份。简单任务跳过交接、整稿预检和额外报告。
+- 默认独立完成。写作、润色或检查文字证据时，读[稿件指南](references/writing.md)。单独设计或核对图表、图注读[图表指南](references/figures.md)。跨图文核对时（如对照图注与正文结论）并读两份。简单任务跳过交接、整稿预检和额外报告。
 - 明确只用本技能时保持本地。本轮要求整稿转投或按页压缩、重构论文叙事、系统综述或系统核引、模拟审稿或明确指定协作时，先读[交接指南](references/handoffs.md)。按当前阶段和硬约束选一条路径。匹配的专长包及前置可用时，实际读取该包入口和所需指南再答；缺失时说明降级，限定唯一工具则不擅自替代。只有主笔能按授权改稿。
 - 先确认读者应记住的结论。只有方案时写研究问题或未来时。对关键句核对「主张｜原句或证据位置与版本｜比较条件｜支持范围｜缺口」。区分观察、解释与猜想，不补造数据、检验、引文或图像。冲突列出各端原值，只暂停受影响的判断，其余继续。
 
